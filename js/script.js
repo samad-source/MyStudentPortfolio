@@ -1,48 +1,146 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav-links");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-    });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation");
-    }));
-  }
+function addTask() {
 
-  document.querySelectorAll("[data-year]").forEach(el => {
-    el.textContent = new Date().getFullYear();
-  });
+let taskInput =
+document.getElementById("taskInput");
 
-  const filters = document.querySelectorAll("[data-filter]");
-  const cards = document.querySelectorAll("[data-category]");
-  filters.forEach(button => button.addEventListener("click", () => {
-    const selected = button.dataset.filter;
-    filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-    cards.forEach(card => {
-      card.hidden = selected !== "all" && !card.dataset.category.split(" ").includes(selected);
-    });
-  }));
+let taskText =
+taskInput.value;
 
-  const form = document.querySelector("[data-contact-form]");
-  if (form) {
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const name = form.elements.name.value.trim();
-      const email = form.elements.email.value.trim();
-      const message = form.elements.message.value.trim();
-      if (!name || !email || !message) {
-        form.querySelector("[data-form-status]").textContent = "Please complete all fields before continuing.";
-        return;
-      }
-      const subject = encodeURIComponent("Portfolio enquiry from " + name);
-      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
-      form.querySelector("[data-form-status]").textContent = "Opening your email app so you can send this message.";
-      window.location.href = "mailto:azeezsamad070@gmail.com?subject=" + subject + "&body=" + body;
-    });
-  }
+if(taskText === "") {
+alert("Enter a task");
+return;
+}
+
+let li =
+document.createElement("li");
+
+li.textContent =
+taskText;
+
+let completeBtn =
+document.createElement("button");
+
+completeBtn.innerText =
+"Complete";
+
+completeBtn.onclick =
+function() {
+
+li.style.textDecoration =
+"line-through";
+
+};
+
+let deleteBtn =
+document.createElement("button");
+
+deleteBtn.innerText =
+"Delete";
+
+deleteBtn.onclick =
+function() {
+
+li.remove();
+
+};
+
+li.appendChild(completeBtn);
+
+li.appendChild(deleteBtn);
+
+document
+.getElementById("taskList")
+.appendChild(li);
+
+taskInput.value = "";
+
+}
+
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+let form =
+document.getElementById(
+"contactForm"
+);
+
+if(form){
+
+form.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+let name =
+document.getElementById(
+"name"
+).value;
+
+let email =
+document.getElementById(
+"email"
+).value;
+
+let phone =
+document.getElementById(
+"phone"
+).value;
+
+let message =
+document.getElementById(
+"message"
+).value;
+
+if(
+name === "" ||
+email === "" ||
+phone === "" ||
+message === ""
+){
+
+alert(
+"All fields are required"
+);
+
+return;
+}
+
+let emailPattern =
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(
+!emailPattern.test(email)
+){
+
+alert(
+"Invalid email"
+);
+
+return;
+}
+
+let phonePattern =
+/^[0-9]+$/;
+
+if(
+!phonePattern.test(phone)
+){
+
+alert(
+"Phone must contain digits only"
+);
+
+return;
+}
+
+alert(
+"Form Submitted Successfully"
+);
+
+});
+
+}
+
 });
